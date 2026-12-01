@@ -35,6 +35,8 @@ public class CategoryActivity extends AppCompatActivity {
         recycler.setLayoutManager(new LinearLayoutManager(CategoryActivity.this));
 
         //2. Adapter me data pass/set kara
+
+        // we will create an CategoryAdapter class by hovering on CategoryAdapter after new and clicking on create class. so it will create a CategoryAdapter class with constructor in that class to accept the data from this activity.
         CategoryAdapter adapter = new CategoryAdapter(CategoryActivity.this, categoryIdArray, categoryNameArray, categoryImages);
         recycler.setAdapter(adapter);
 
