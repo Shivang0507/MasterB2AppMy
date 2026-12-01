@@ -7,11 +7,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class CategoryActivity extends AppCompatActivity {
     RecyclerView recycler;
 //Its an static array of category ids, names and images. another is dynamic array which will be fetched from the database. For now, we are using static array.
+
+
+//to do things
+    //1.view/Layout set karna -> verticle or horizontal
+    //2. Adapter me data pass/set karna
 
     int[] categoryIdArray = {1, 2, 3};
     String[] categoryNameArray = {"Electronics", "Clothes", "Books"};
@@ -24,6 +30,13 @@ public class CategoryActivity extends AppCompatActivity {
         setContentView(R.layout.activity_category);
 
         recycler = findViewById(R.id.category_recycler);
+
+        //1.view/Layout set kara -> verticle
+        recycler.setLayoutManager(new LinearLayoutManager(CategoryActivity.this));
+
+        //2. Adapter me data pass/set kara
+        CategoryAdapter adapter = new CategoryAdapter(CategoryActivity.this, categoryIdArray, categoryNameArray, categoryImages);
+        recycler.setAdapter(adapter);
 
 
 
