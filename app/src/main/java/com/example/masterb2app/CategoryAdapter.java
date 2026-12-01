@@ -2,8 +2,11 @@ package com.example.masterb2app;
 
 
 import android.content.Context;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,26 +36,39 @@ public class CategoryAdapter extends RecyclerView.Adapter<CategoryAdapter.ViewHo
         this.categoryImages = categoryImages;
     }
 
+    // in which class what things should be done
     @NonNull
     @Override
+    //define layout (konsa layout lena hai) (item_category.xml)
     public CategoryAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return null;
+        View view = LayoutInflater.from(context).inflate(R.layout.item_category, parent, false);
+        return new ViewHolder(view);
     }
 
+    //id define
     public class ViewHolder extends RecyclerView.ViewHolder {
+        ImageView image;
+        TextView name;
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
+            //if we write indViewById(R.id.category_image) the it will show an error because its an property of activity , not of adapter
+            image = itemView.findViewById(R.id.category_image);
+            name = itemView.findViewById(R.id.item_category_name);
         }
     }
 
+    //set text and image
     @Override
     public void onBindViewHolder(@NonNull CategoryAdapter.ViewHolder holder, int position) {
 
+        holder.image.setImageResource(categoryImages[position]);
+        holder.name.setText(categoryNameArray[position]);
     }
 
+    //define no. of count (kitne cards show karne hai)
     @Override
     public int getItemCount() {
-        return 0;
+        return categoryIdArray.length;
     }
 
 
